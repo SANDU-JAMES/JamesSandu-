@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Simple Responsive Page</title>
+  <meta name="description" content="A simple responsive HTML template with dark mode and contact form" />
+  <style>
+    :root{
+      --bg:#ffffff; --fg:#111827; --muted:#6b7280; --accent:#2563eb;
+      --card:#f9fafb; --radius:12px;
+    }
+    [data-theme="dark"]{
+      --bg:#0b1220; --fg:#e6eef8; --muted:#9aa8bf; --accent:#60a5fa;
+      --card:#071025;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+      background:linear-gradient(180deg,var(--bg),#f3f4f6); color:var(--fg); -webkit-font-smoothing:antialiased;
+      line-height:1.5;
+      padding:24px;
+    }
+    .container{max-width:1100px;margin:0 auto}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+    .logo{font-weight:700;letter-spacing:-0.02em}
+    nav a{color:var(--muted);text-decoration:none;margin-left:16px;font-weight:600}
+    .hero{
+      display:grid;grid-template-columns:1fr;gap:20px;align-items:center;margin-bottom:28px;
+      background:var(--card);padding:28px;border-radius:var(--radius);
+      box-shadow:0 6px 20px rgba(2,6,23,0.06);
+    }
+    .hero h1{margin:0;font-size:clamp(1.6rem,2.6vw,2.4rem)}
+    .hero p{margin:8px 0;color:var(--muted)}
+    .buttons{display:flex;gap:12px;margin-top:12px;flex-wrap:wrap}
+    .btn{
+      display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border-radius:10px;border:0;
+      background:var(--accent);color:white;font-weight:600;cursor:pointer;text-decoration:none;
+    }
+    .btn.secondary{background:transparent;color:var(--fg);border:1px solid rgba(0,0,0,0.06)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:28px}
+    .card{background:var(--card);padding:18px;border-radius:12px;border:1px solid rgba(0,0,0,0.04)}
+    .card h3{margin:0 0 8px 0}
+    .muted{color:var(--muted);font-size:0.95rem}
+    footer{display:flex;justify-content:space-between;align-items:center;color:var(--muted);margin-top:18px;font-size:0.95rem}
+    /* Contact form */
+    form{display:grid;gap:10px}
+    input[type="text"],input[type="email"],textarea{
+      width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:transparent;color:var(--fg)
+    }
+    textarea{min-height:110px;resize:vertical}
+    .small{font-size:0.9rem;color:var(--muted)}
+    .notice{padding:10px;border-radius:8px;background:rgba(37,99,235,0.08);color:var(--accent);display:none}
+    /* Responsive */
+    @media (min-width:800px){
+      .hero{grid-template-columns:1fr 380px}
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="page">
+    <header>
+      <div class="logo">MySite</div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <nav aria-label="Primary navigation">
+          <a href="#features">Features</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button id="themeToggle" class="btn secondary" aria-pressed="false" title="Toggle dark mode">Dark</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div>
+          <h1 id="hero-title">A clean, responsive HTML template</h1>
+          <p class="muted">Ready to customize — includes a header, feature cards, and a contact form. Works on mobile and desktop with a toggleable dark mode.</p>
+          <div class="buttons">
+            <a href="#contact" class="btn">Get in touch</a>
+            <a href="#features" class="btn secondary">See features</a>
+          </div>
+        </div>
+
+        <aside class="card" aria-labelledby="about-title">
+          <h3 id="about-title">About this template</h3>
+          <p class="muted">Small, dependency-free, and accessible. Use it as a starting point for a personal landing page or project readme site.</p>
+          <ul class="small" style="padding-left:18px;margin-top:10px">
+            <li>Responsive layout</li>
+            <li>Dark mode</li>
+            <li>Contact form (client-side)</li>
+          </ul>
+        </aside>
+      </section>
+
+      <section id="features" class="grid" aria-label="Features">
+        <div class="card">
+          <h3>Responsive</h3>
+          <p class="muted">Layouts adapt across phones, tablets and desktops using CSS grid and fluid font sizing.</p>
+        </div>
+        <div class="card">
+          <h3>Accessible</h3>
+          <p class="muted">Semantic elements, proper aria labels and sensible color contrast make this accessible.</p>
+        </div>
+        <div class="card">
+          <h3>Customizable</h3>
+          <p class="muted">Colors, fonts and content are easy to change — drop in your brand styles.</p>
+        </div>
+      </section>
+
+      <section id="contact" class="card" aria-labelledby="contact-title">
+        <h3 id="contact-title">Contact</h3>
+        <p class="muted">Send a quick message — this form is client-only and will show a preview of what you'd send.</p>
+
+        <form id="contactForm" novalidate>
+          <label>
+            <span class="small">Name</span>
+            <input id="name" type="text" placeholder="Your name" required />
+          </label>
+          <label>
+            <span class="small">Email</span>
+            <input id="email" type="email" placeholder="you@example.com" required />
+          </label>
+          <label>
+            <span class="small">Message</span>
+            <textarea id="message" placeholder="Write your message..." required></textarea>
+          </label>
+
+          <div style="display:flex;gap:10px;align-items:center">
+            <button type="submit" class="btn">Send</button>
+            <button type="reset" class="btn secondary">Reset</button>
+            <div id="formNotice" class="notice" role="status" aria-live="polite"></div>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> MySite</div>
+      <div class="muted">Made with ❤️</div>
+    </footer>
+  </div>
+
+  <script>
+    // Dark mode toggle: persists in localStorage
+    (function(){
+      const root = document.documentElement;
+      const page = document.getElementById('page');
+      const btn = document.getElementById('themeToggle');
+      const stored = localStorage.getItem('theme');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const initial = stored || (prefersDark ? 'dark' : 'light');
+      function apply(theme){
+        if(theme === 'dark') document.documentElement.setAttribute('data-theme','dark');
+        else document.documentElement.removeAttribute('data-theme');
+        btn.textContent = theme === 'dark' ? 'Light' : 'Dark';
+        btn.setAttribute('aria-pressed', String(theme === 'dark'));
+      }
+      apply(initial);
+      btn.addEventListener('click', () => {
+        const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        apply(next);
+        localStorage.setItem('theme', next);
+      });
+
+      // Footer year
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Contact form handling (client-side preview)
+      const form = document.getElementById('contactForm');
+      const notice = document.getElementById('formNotice');
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('name').value.trim();
+        const email = document.getElementById('email').value.trim();
+        const message = document.getElementById('message').value.trim();
+        if(!name || !email || !message){
+          notice.style.display = 'block';
+          notice.style.background = 'rgba(239,68,68,0.08)';
+          notice.style.color = '#dc2626';
+          notice.textContent = 'Please fill out all fields.';
+          return;
+        }
+        // Show a preview (replace this with real sending logic)
+        notice.style.display = 'block';
+        notice.style.background = 'rgba(34,197,94,0.08)';
+        notice.style.color = '#059669';
+        notice.textContent = `Preview: Message from ${name} <${email}> — "${message.slice(0,120)}"${message.length>120?'...':''}`;
+        // Reset after a short delay
+        setTimeout(()=> notice.style.display = 'none', 6000);
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
